@@ -215,21 +215,412 @@
       outline: none;
     }
 
-    /* AdSense 廣告位容器（防 CLS 預留高度） */
-    .ad-slot-wrapper {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-    }
-
-    .ad-banner-top {
+    /* 變現推廣區：頂部精選優惠橫幅 */
+    .promo-banner-wrap {
       padding: 18px 0 6px;
     }
 
-    .ad-placeholder {
-      background-color: #e9edf2;
+    .promo-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .promo-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .promo-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand-jade);
+      background: var(--brand-jade-soft);
+      border: 1px solid #bfe4dc;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .promo-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .promo-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .promo-disclosure {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .promo-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--brand-navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .promo-cta:hover,
+    .promo-cta:focus-visible {
+      background: var(--brand-navy-hover);
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* 結果欄下方變現模組：WhatsApp 按揭轉介 + 推薦優惠卡 */
+    .monetize-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .wa-card {
+      background: linear-gradient(145deg, #0b3b30 0%, #0d5c4b 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .wa-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .wa-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #a7f3d0;
+    }
+
+    .wa-free-pill {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .wa-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .wa-subtitle {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #d1fae5;
+      line-height: 1.55;
+    }
+
+    .wa-preview-chip {
+      background: rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: #ecfdf5;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .wa-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1 1 220px;
+      text-decoration: none;
+      background: #25d366;
+      color: #062814;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 11px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .wa-btn:hover,
+    .wa-btn:focus-visible {
+      background: #2ee172;
+      transform: translateY(-1px);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.35);
+    }
+
+    .copy-summary-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease;
+    }
+
+    .copy-summary-btn:hover,
+    .copy-summary-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+    }
+
+    /* 合作推薦優惠雙欄卡 */
+    .offer-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px 22px;
+    }
+
+    .offer-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .offer-section-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .offer-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 13px;
+      padding: 15px 16px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .offer-card:hover {
+      background: #ffffff;
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 18px -10px rgba(15, 41, 66, 0.18);
+    }
+
+    .offer-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      background: var(--bg-inset);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .offer-title {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
+    .offer-desc {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .offer-reward {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-jade);
+      background: var(--brand-jade-soft);
+      padding: 5px 9px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .offer-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-decoration: none;
+      background: var(--brand-navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 9px;
+      transition: background-color 0.16s ease;
+    }
+
+    .offer-cta:hover,
+    .offer-cta:focus-visible {
+      background: var(--brand-navy-hover);
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    .offer-footnote {
+      margin: 12px 0 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* 贊助支持欄（PayMe / Buy Me a Coffee） */
+    .support-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .support-copy {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .support-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .support-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .support-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .support-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform 0.14s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .support-btn:hover,
+    .support-btn:focus-visible {
+      transform: translateY(-1px);
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    .support-btn--bmc {
+      background: #ffdd00;
+      color: #1f2937;
+      border-color: #eab308;
+    }
+
+    .support-btn--payme {
+      background: #db0011;
+      color: #ffffff;
+    }
+
+    /* 第三方廣告聯盟標準嵌入位（Adsterra / Monetag / Native Banner） */
+    .ad-network-wrap {
+      padding: 4px 0 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ad-network-slot {
+      width: 100%;
+      max-width: 728px;
+      min-height: 96px;
+      background: #e9edf2;
       border: 1.5px dashed #b8c4d0;
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       color: #5b6b7c;
       display: flex;
       flex-direction: column;
@@ -237,42 +628,28 @@
       justify-content: center;
       text-align: center;
       padding: 12px 16px;
-      position: relative;
-      overflow: hidden;
     }
 
-    .ad-placeholder--leaderboard {
-      width: 100%;
-      max-width: 728px;
-      min-height: 90px;
-    }
-
-    .ad-placeholder--rectangle {
-      width: 100%;
-      min-height: 250px;
-      margin-top: 20px;
-    }
-
-    .ad-tag {
+    .ad-network-tag {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #64748b;
       background: #dce3eb;
       padding: 2px 8px;
       border-radius: 4px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .ad-label {
+    .ad-network-label {
       font-size: 13px;
       font-weight: 600;
       color: #475569;
     }
 
-    .ad-size-hint {
-      font-size: 12px;
+    .ad-network-hint {
+      font-size: 11.5px;
       color: #64748b;
       margin-top: 2px;
     }
@@ -287,6 +664,13 @@
       grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
       gap: 24px;
       align-items: start;
+    }
+
+    @media (min-width: 961px) {
+      .calculator-grid > .card {
+        position: sticky;
+        top: 20px;
+      }
     }
 
     .card {
@@ -1188,8 +1572,27 @@
         border-radius: 16px;
       }
 
-      .ad-placeholder--leaderboard {
-        min-height: 100px;
+      .promo-bar {
+        padding: 12px 14px;
+      }
+
+      .promo-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .wa-card {
+        padding: 18px 16px;
+        border-radius: 16px;
+      }
+
+      .offer-section {
+        padding: 18px 16px;
+        border-radius: 16px;
+      }
+
+      .offer-grid {
+        grid-template-columns: 1fr;
       }
 
       .hero-metric {
@@ -1249,16 +1652,18 @@
     </div>
   </header>
 
-  <!-- 頂部橫幅廣告位（Google AdSense 標準 Leaderboard 728x90 / Mobile 320x100） -->
-  <div class="container ad-banner-top">
-    <div class="ad-slot-wrapper" aria-label="頂部廣告預留區">
-      <!-- 日後部署 Google AdSense 時，請將此佔位容器內容替換為 <ins class="adsbygoogle" ...></ins> -->
-      <aside class="ad-placeholder ad-placeholder--leaderboard" role="complementary" aria-label="Google AdSense 頂部橫幅廣告位">
-        <span class="ad-tag">AdSense Slot 01</span>
-        <span class="ad-label">Google AdSense 頂部橫幅廣告位</span>
-        <span class="ad-size-hint">桌面版標準 728 × 90 Leaderboard ／ 手機版自適應 320 × 100</span>
-      </aside>
-    </div>
+  <!-- 頂部精選優惠推薦橫幅（於下方 <script> MONETIZATION_CONFIG 即可更換連結與文案） -->
+  <div class="container promo-banner-wrap">
+    <aside class="promo-bar" role="complementary" aria-label="精選置業及理財優惠">
+      <div class="promo-bar-left">
+        <span id="topPromoBadge" class="promo-badge">精選上車優惠</span>
+        <span id="topPromoText" class="promo-text">經指定連結開立高息活期戶口儲首期或比較最新按揭現金回贈，最高可享迎新獎賞</span>
+      </div>
+      <div class="promo-actions">
+        <span class="promo-disclosure">合作推廣</span>
+        <a id="topPromoLink" class="promo-cta" href="#offers" target="_blank" rel="noopener noreferrer sponsored">查看最新優惠 →</a>
+      </div>
+    </aside>
   </div>
 
   <!-- 主體：即時計算機 -->
@@ -1547,18 +1952,73 @@
           </div>
         </section>
 
-        <!-- 結果欄下方廣告位（Google AdSense 標準 336x280 / Responsive） -->
-        <div class="ad-slot-wrapper" aria-label="結果欄下方廣告預留區">
-          <!-- 日後部署 Google AdSense 時，請將此佔位容器內容替換為 <ins class="adsbygoogle" ...></ins> -->
-          <aside class="ad-placeholder ad-placeholder--rectangle" role="complementary" aria-label="Google AdSense 結果欄下方廣告位">
-            <span class="ad-tag">AdSense Slot 02</span>
-            <span class="ad-label">Google AdSense 結果欄下方廣告位</span>
-            <span class="ad-size-hint">標準大矩形 336 × 280 ／ 中矩形 300 × 250 ／ 自適應展示廣告</span>
+        <!-- 結果欄下方變現模組：WhatsApp 按揭轉介 + 推薦優惠卡 + 贊助支持 -->
+        <div class="monetize-stack">
+
+          <!-- 模組 A：一鍵 WhatsApp 免費按揭轉介（自動帶入上方即時試算結果） -->
+          <aside class="wa-card" aria-label="免費查詢全港銀行按息及現金回贈">
+            <div class="wa-card-top">
+              <span class="wa-kicker">免費銀行按揭轉介・即時格價</span>
+              <span class="wa-free-pill">免手續費</span>
+            </div>
+            <h3 id="waCtaTitle" class="wa-title">免費格盡全港銀行最低按息及最高現金回贈</h3>
+            <p id="waCtaSubtitle" class="wa-subtitle">一鍵將上方試算結果傳送至 WhatsApp，免費查詢最新銀行估價、批核成數及額外現金回贈獎賞。</p>
+            <div id="waPreviewChip" class="wa-preview-chip tabular">
+              將自動帶入：住宅物業｜樓價 HK$600萬｜貸款 HK$420萬（7成）｜3.50% / 30年｜月供 HK$18,860
+            </div>
+            <div class="wa-actions">
+              <a id="waReferralBtn" class="wa-btn" href="https://wa.me/85291234567" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                </svg>
+                <span>WhatsApp 一鍵免費查詢</span>
+              </a>
+              <button type="button" id="copySummaryBtn" class="copy-summary-btn">複製試算摘要</button>
+            </div>
           </aside>
+
+          <!-- 模組 B：推薦連結變現卡片（於下方 MONETIZATION_CONFIG 即可更換你嘅連結） -->
+          <aside id="offers" class="offer-section" aria-label="精選香港買樓及儲首期理財優惠">
+            <div class="offer-section-head">
+              <h3 class="offer-section-title">精選置業及儲首期優惠</h3>
+              <span class="promo-disclosure">合作推廣</span>
+            </div>
+            <div id="offerGrid" class="offer-grid">
+              <!-- 由 MONETIZATION_CONFIG 動態渲染 -->
+            </div>
+            <p class="offer-footnote">推廣資訊：經以上連結成功申請，本站可能獲得合作夥伴推薦獎賞以維持免費運作，絕不會向你收取任何額外費用。</p>
+          </aside>
+
+          <!-- 模組 C：PayMe / Buy Me a Coffee 贊助支持 -->
+          <aside class="support-bar" aria-label="支持本免費工具運作">
+            <div class="support-copy">
+              <p class="support-title">覺得呢個計算機幫到手？請我飲杯咖啡</p>
+              <p class="support-desc">支持本站保持零煩人彈窗，持續跟進香港最新財政預算案稅階更新。</p>
+            </div>
+            <div class="support-actions">
+              <a id="bmcLink" class="support-btn support-btn--bmc" href="https://buymeacoffee.com/yourname" target="_blank" rel="noopener noreferrer">☕ Buy Me a Coffee</a>
+              <a id="paymeLink" class="support-btn support-btn--payme" href="https://payme.hsbc/yourname" target="_blank" rel="noopener noreferrer">PayMe 支持</a>
+            </div>
+          </aside>
+
         </div>
       </div>
     </div>
   </main>
+
+  <!-- 模組 D：第三方廣告聯盟標準嵌入位（支援免費 .workers.dev 子網域，如 Adsterra / Monetag Banner） -->
+  <div class="container ad-network-wrap">
+    <!--
+      日後申請 Adsterra / Monetag 等支援免費子網域嘅廣告聯盟後：
+      請將下面 <aside id="thirdPartyAdSlot"> 入面嘅 <span> 提示刪走，直接貼上廣告網提供嘅 728x90 / Native Banner <script> 代碼即可。
+      ⚠️ 建議只選靜態 Banner 或 Native Banner，切勿開啟 Popunder 彈窗以免影響用戶體驗。
+    -->
+    <aside id="thirdPartyAdSlot" class="ad-network-slot" role="complementary" aria-label="第三方廣告聯盟嵌入位">
+      <span class="ad-network-tag">Ad Network Slot · 支援免費子網域</span>
+      <span class="ad-network-label">Adsterra / Monetag 標準橫幅廣告嵌入位</span>
+      <span class="ad-network-hint">支援 728 × 90 Leaderboard ／ 320 × 50 Mobile Banner ／ Native Banner（於 index.html 搜尋 thirdPartyAdSlot 貼入代碼）</span>
+    </aside>
+  </div>
 
   <!-- 底部 SEO 結構化內容：常見問題與計算公式說明（約 900+ 字） -->
   <section id="faq" class="container seo-section" aria-labelledby="seo-heading">
@@ -1681,6 +2141,50 @@
     (function () {
       'use strict';
 
+      // =========================================================================
+      // 變現設定區：日後只需喺呢度換成你嘅 WhatsApp 號碼、推薦連結同贊助連結即可！
+      // =========================================================================
+      const MONETIZATION_CONFIG = {
+        // 1. WhatsApp 按揭轉介號碼（連區號，勿加 + 號或空格，例如香港號碼 85291234567）
+        whatsappNumber: '85291234567',
+        whatsappCtaTitle: '免費格盡全港銀行最低按息及最高現金回贈',
+        whatsappCtaSubtitle: '一鍵將上方試算結果傳送至 WhatsApp，免費查詢最新銀行估價、批核成數及額外現金回贈獎賞。',
+
+        // 2. 頂部精選優惠橫幅（可放銀行開戶／券商／按揭回贈推薦連結）
+        topPromo: {
+          badge: '精選上車優惠',
+          text: '經指定連結開立高息活期戶口儲首期或比較最新按揭現金回贈，最高可享迎新獎賞',
+          ctaText: '查看最新優惠 →',
+          url: 'https://example.com/your-top-referral-link'
+        },
+
+        // 3. 結果欄下方推薦變現卡片（自由增減或修改你嘅推薦碼連結）
+        offers: [
+          {
+            tag: '儲首期必備',
+            title: '高息活期存款／銀行開戶迎新',
+            desc: '適合準備首期及印花稅資金之準買家，資金靈活存取同時賺取高息與開戶獎賞。',
+            reward: '迎新獎賞高達 HK$1,000+',
+            ctaText: '領取開戶優惠 →',
+            url: 'https://example.com/your-bank-referral-link'
+          },
+          {
+            tag: '買樓減負擔',
+            title: '按揭火險／家居保險限時折扣',
+            desc: '銀行批核按揭必備火險，網上自行投保一般較銀行預設方案節省高達 40% 保費。',
+            reward: '網上投保享限時保費折扣',
+            ctaText: '立即格價領優惠 →',
+            url: 'https://example.com/your-insurance-referral-link'
+          }
+        ],
+
+        // 4. 贊助支持連結（如未有其中一項，留空字串 '' 會自動隱藏該按鈕）
+        support: {
+          buyMeACoffeeUrl: 'https://buymeacoffee.com/yourname',
+          payMeUrl: 'https://payme.hsbc/yourname'
+        }
+      };
+
       // === 預設狀態 ===
       const DEFAULTS = {
         propType: 'residential', // 'residential' | 'non_residential'
@@ -1691,9 +2195,22 @@
       };
 
       const state = { ...DEFAULTS };
+      let latestSummaryText = '';
 
       // === DOM 參照 ===
       const el = {
+        topPromoBadge: document.getElementById('topPromoBadge'),
+        topPromoText: document.getElementById('topPromoText'),
+        topPromoLink: document.getElementById('topPromoLink'),
+        waCtaTitle: document.getElementById('waCtaTitle'),
+        waCtaSubtitle: document.getElementById('waCtaSubtitle'),
+        waPreviewChip: document.getElementById('waPreviewChip'),
+        waReferralBtn: document.getElementById('waReferralBtn'),
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        offerGrid: document.getElementById('offerGrid'),
+        bmcLink: document.getElementById('bmcLink'),
+        paymeLink: document.getElementById('paymeLink'),
+
         typeResidential: document.getElementById('typeResidential'),
         typeNonResidential: document.getElementById('typeNonResidential'),
         resetBtn: document.getElementById('resetBtn'),
@@ -2052,6 +2569,18 @@
         updateMilestones(mortgage.yearly);
         highlightStampTier(stamp.tierIndex);
 
+        // 同步更新 WhatsApp 一鍵查詢連結及試算摘要
+        updateWhatsAppCTA({
+          price,
+          downAmt,
+          loanAmt,
+          ltvPct,
+          monthly: mortgage.monthly,
+          totalInterest: mortgage.totalInterest,
+          stampDuty: stamp.duty,
+          upfrontCash
+        });
+
         // 更新滑桿填充與快捷鍵
         updateSliderFill(el.priceRange);
         updateSliderFill(el.downPctRange);
@@ -2060,7 +2589,131 @@
         syncPresetChips();
       }
 
+      // === 初始化變現推廣模組（由 MONETIZATION_CONFIG 控制） ===
+      function initMonetization() {
+        // 1. 頂部精選優惠橫幅
+        el.topPromoBadge.textContent = MONETIZATION_CONFIG.topPromo.badge;
+        el.topPromoText.textContent = MONETIZATION_CONFIG.topPromo.text;
+        el.topPromoLink.textContent = MONETIZATION_CONFIG.topPromo.ctaText;
+        el.topPromoLink.href = MONETIZATION_CONFIG.topPromo.url;
+
+        // 2. WhatsApp 按揭轉介標題
+        el.waCtaTitle.textContent = MONETIZATION_CONFIG.whatsappCtaTitle;
+        el.waCtaSubtitle.textContent = MONETIZATION_CONFIG.whatsappCtaSubtitle;
+
+        // 3. 推薦優惠卡片（使用 DOM 建立，避免 XSS）
+        el.offerGrid.textContent = '';
+        MONETIZATION_CONFIG.offers.forEach((offer) => {
+          const card = document.createElement('div');
+          card.className = 'offer-card';
+
+          const top = document.createElement('div');
+          const tag = document.createElement('span');
+          tag.className = 'offer-tag';
+          tag.textContent = offer.tag;
+
+          const title = document.createElement('h4');
+          title.className = 'offer-title';
+          title.textContent = offer.title;
+
+          const desc = document.createElement('p');
+          desc.className = 'offer-desc';
+          desc.textContent = offer.desc;
+
+          top.append(tag, title, desc);
+
+          const bottom = document.createElement('div');
+          if (offer.reward) {
+            const reward = document.createElement('span');
+            reward.className = 'offer-reward';
+            reward.textContent = offer.reward;
+            bottom.appendChild(reward);
+          }
+
+          const cta = document.createElement('a');
+          cta.className = 'offer-cta';
+          cta.href = offer.url;
+          cta.target = '_blank';
+          cta.rel = 'noopener noreferrer sponsored';
+          cta.textContent = offer.ctaText;
+          bottom.appendChild(cta);
+
+          card.append(top, bottom);
+          el.offerGrid.appendChild(card);
+        });
+
+        // 4. 贊助支持按鈕
+        if (MONETIZATION_CONFIG.support.buyMeACoffeeUrl) {
+          el.bmcLink.href = MONETIZATION_CONFIG.support.buyMeACoffeeUrl;
+        } else {
+          el.bmcLink.style.display = 'none';
+        }
+
+        if (MONETIZATION_CONFIG.support.payMeUrl) {
+          el.paymeLink.href = MONETIZATION_CONFIG.support.payMeUrl;
+        } else {
+          el.paymeLink.style.display = 'none';
+        }
+      }
+
+      // === 動態更新 WhatsApp 查詢連結及可複製試算摘要 ===
+      function updateWhatsAppCTA(metrics) {
+        const typeLabel = state.propType === 'residential' ? '住宅物業' : '非住宅／工商舖';
+        const priceWanStr = fmtInt.format(Math.round(state.priceWan));
+        const loanWanStr = (metrics.loanAmt / 10000).toFixed(metrics.loanAmt % 10000 === 0 ? 0 : 1);
+        const ltvCheng = (metrics.ltvPct / 10).toFixed(metrics.ltvPct % 10 === 0 ? 0 : 1);
+        const rateStr = Number(state.rate.toFixed(3));
+
+        el.waPreviewChip.textContent =
+          `將自動帶入：${typeLabel}｜樓價 HK$${priceWanStr}萬｜貸款 HK$${loanWanStr}萬（${ltvCheng}成）｜${rateStr}% / ${state.years}年｜月供 ${formatHKD(metrics.monthly)}`;
+
+        latestSummaryText = [
+          '你好！我用咗香港買樓按揭計算機試算，想免費查詢最新銀行最低按息及現金回贈：',
+          `• 物業類型：${typeLabel}`,
+          `• 物業樓價：HK$ ${priceWanStr}萬（${formatHKD(metrics.price)}）`,
+          `• 首期／按揭成數：${state.downPct}% 首期 / ${metrics.ltvPct}% 按揭（貸款 ${formatHKD(metrics.loanAmt)}）`,
+          `• 試算利率及年期：${rateStr}% / ${state.years} 年`,
+          `• 估算每月供款：${formatHKD(metrics.monthly)}`,
+          `• 估算2026印花稅：${formatHKD(metrics.stampDuty)}`,
+          `• 上車現金預算（首期+稅）：${formatHKD(metrics.upfrontCash)}`
+        ].join('\n');
+
+        const cleanPhone = String(MONETIZATION_CONFIG.whatsappNumber || '').replace(/\D/g, '');
+        const encoded = encodeURIComponent(latestSummaryText);
+        el.waReferralBtn.href = cleanPhone
+          ? `https://wa.me/${cleanPhone}?text=${encoded}`
+          : `https://wa.me/?text=${encoded}`;
+      }
+
       // === 綁定事件 ===
+      // 複製試算摘要按鈕
+      el.copySummaryBtn.addEventListener('click', async () => {
+        const originalText = '複製試算摘要';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(latestSummaryText);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = latestSummaryText;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          el.copySummaryBtn.textContent = '已複製摘要 ✓';
+          window.setTimeout(() => {
+            el.copySummaryBtn.textContent = originalText;
+          }, 2000);
+        } catch (err) {
+          el.copySummaryBtn.textContent = '複製失敗';
+          window.setTimeout(() => {
+            el.copySummaryBtn.textContent = originalText;
+          }, 2000);
+        }
+      });
+
       // 樓價滑桿與數字框
       el.priceRange.addEventListener('input', () => {
         state.priceWan = Number(el.priceRange.value);
@@ -2217,7 +2870,8 @@
         render();
       });
 
-      // 初次渲染
+      // 初始化變現模組並初次渲染
+      initMonetization();
       render();
     })();
   </script>
