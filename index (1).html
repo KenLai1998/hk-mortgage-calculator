@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港買樓按揭供款及印花稅即時計算機 (2026最新稅階)｜免費線上置業試算</title>
+  <meta name="description" content="免費即時計算香港買樓每月按揭供款、總利息支出、首期金額及2026最新從價印花稅（涵蓋400萬以下$100印花稅及逾1億元6.5%稅階），附收支比例圖表、還款結構分析與完整公式說明，支援電腦及手機瀏覽。" />
+  <meta name="keywords" content="香港按揭計算機,香港買樓印花稅計算機,2026從價印花稅,每月供款試算,首期計算,第2標準稅率,400萬100元印花稅,供款與入息比率" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:title" content="香港買樓按揭供款及印花稅即時計算機 (2026最新稅階)" />
+  <meta property="og:description" content="即時拖動樓價、首期成數、利率與年期滑桿，動態試算每月供款、總利息與香港最新從價印花稅，附視覺化收支比例圖表。" />
+  <meta name="theme-color" content="#0f2942" />
+
+  <!-- 結構化資料 (JSON-LD) 協助 Google 搜尋收錄 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "香港買樓按揭供款及印花稅即時計算機",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-Hant-HK",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "HKD"
+        },
+        "description": "純前端香港買樓按揭供款及2026最新從價印花稅即時試算工具，支援動態圖表分析。"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2026年香港買樓印花稅如何計算？400萬以下是否只需$100？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "香港自2024年全面撤辣後，不論首置或非首置買家均按第2標準稅率繳付從價印花稅。自2025年2月26日起，400萬元或以下物業劃一僅收$100印花稅；2026年2月26日起，價值超過1億元之住宅物業最高稅率上調至6.5%，其餘樓價稅階維持不變。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "香港按揭每月供款是如何計算的？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "香港銀行一般採用「等額本息還款法」，公式為 M = P × [r(1+r)^n] / [(1+r)^n - 1]，其中 P 為貸款本金，r 為月利率（年利率÷12），n 為總還款期數（年期×12）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "購買物業首期最少需要幾成？高成數按揭有何注意事項？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "根據金管局現行指引，一般自用住宅最高銀行按揭成數可達七成（首期三成）；如透過按揭保險計劃（MIP）申請高成數按揭，合資格首置自用物業最高可承造八成至九成按揭（首期低至一成），惟須額外繳付按揭保險費。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f3f5f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-inset: #eef2f6;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --brand-navy: #0f2942;
+      --brand-navy-hover: #173a5e;
+      --brand-jade: #0d7c66;
+      --brand-jade-soft: #e6f4f1;
+      --brand-amber: #c26a0a;
+      --brand-amber-soft: #fef3e2;
+      --brand-slate: #3b5998;
+      --brand-slate-soft: #edf1f9;
+
+      /* 圖表四色：首期、本金、利息、印花稅 */
+      --chart-down: #0d7c66;
+      --chart-principal: #0f2942;
+      --chart-interest: #d97706;
+      --chart-stamp: #64748b;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(15, 23, 42, 0.07);
+      --shadow-focus: 0 0 0 3px rgba(13, 124, 102, 0.22);
+
+      --font-sans: "PingFang HK", "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* 頂部導覽與頁首 */
+    .site-header {
+      background: linear-gradient(135deg, #0b1f33 0%, #0f2942 60%, #15395b 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      padding: 26px 0 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-title-wrap {
+      max-width: 760px;
+    }
+
+    .header-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #a7f3d0;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .header-sub {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .header-nav a:hover,
+    .header-nav a:focus-visible {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      outline: none;
+    }
+
+    /* AdSense 廣告位容器（防 CLS 預留高度） */
+    .ad-slot-wrapper {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .ad-banner-top {
+      padding: 18px 0 6px;
+    }
+
+    .ad-placeholder {
+      background-color: #e9edf2;
+      border: 1.5px dashed #b8c4d0;
+      border-radius: var(--radius-sm);
+      color: #5b6b7c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ad-placeholder--leaderboard {
+      width: 100%;
+      max-width: 728px;
+      min-height: 90px;
+    }
+
+    .ad-placeholder--rectangle {
+      width: 100%;
+      min-height: 250px;
+      margin-top: 20px;
+    }
+
+    .ad-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      background: #dce3eb;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .ad-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .ad-size-hint {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* 主體計算機雙欄佈局 */
+    .main-section {
+      padding: 18px 0 36px;
+    }
+
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 26px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .reset-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .reset-btn:hover {
+      background: var(--bg-inset);
+      color: var(--text-primary);
+      border-color: #94a3b8;
+    }
+
+    .reset-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* 物業類型分段切換 */
+    .segmented-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-inset);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      gap: 4px;
+    }
+
+    .segmented-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .segmented-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--brand-navy);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    .segmented-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* 控制群組 */
+    .control-group {
+      margin-bottom: 24px;
+    }
+
+    .control-group:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    .control-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .control-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .control-hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .number-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      padding: 6px 11px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .number-input-wrap:focus-within {
+      background: #ffffff;
+      border-color: var(--brand-jade);
+      box-shadow: var(--shadow-focus);
+    }
+
+    .input-affix {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .input-affix--prefix {
+      margin-right: 5px;
+    }
+
+    .input-affix--suffix {
+      margin-left: 5px;
+    }
+
+    .number-input {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      width: 96px;
+      text-align: right;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+
+    .number-input--short {
+      width: 60px;
+    }
+
+    .number-input::-webkit-outer-spin-button,
+    .number-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* 現代原生滑桿美化 */
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        var(--brand-jade) 0%,
+        var(--brand-jade) var(--fill, 50%),
+        #dce3ec var(--fill, 50%),
+        #dce3ec 100%
+      );
+      outline: none;
+      cursor: pointer;
+      margin: 6px 0;
+      touch-action: pan-y;
+    }
+
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--brand-jade);
+      box-shadow: 0 2px 6px rgba(15, 41, 66, 0.22);
+      cursor: grab;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .range-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      box-shadow: 0 3px 10px rgba(13, 124, 102, 0.3);
+    }
+
+    .range-slider:active::-webkit-slider-thumb {
+      cursor: grabbing;
+      transform: scale(1.12);
+    }
+
+    .range-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--brand-jade);
+      box-shadow: 0 2px 6px rgba(15, 41, 66, 0.22);
+      cursor: grab;
+      transition: transform 0.14s ease;
+    }
+
+    .range-slider:focus-visible::-webkit-slider-thumb {
+      box-shadow: var(--shadow-focus);
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* 快捷預設按鈕 */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .preset-chip {
+      appearance: none;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--brand-jade);
+      color: var(--brand-jade);
+      background: var(--brand-jade-soft);
+    }
+
+    .preset-chip.is-active {
+      background: var(--brand-navy);
+      color: #ffffff;
+      border-color: var(--brand-navy);
+    }
+
+    .preset-chip:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* 提示條（如高成數按揭保險提示） */
+    .inline-notice {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--brand-amber-soft);
+      border: 1px solid #f5d09b;
+      color: #7c4206;
+      font-size: 12.5px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .inline-notice.is-visible {
+      display: block;
+    }
+
+    /* 輸入摘要小列 */
+    .loan-summary-strip {
+      margin-top: 20px;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .strip-item-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .strip-item-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    /* 右側結果面板 */
+    .results-column {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-metric {
+      background: linear-gradient(135deg, #0f2942 0%, #153c5e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-metric-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .hero-metric-value {
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .hero-metric-side {
+      text-align: right;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      padding-left: 18px;
+    }
+
+    .hero-sub-label {
+      font-size: 12px;
+      color: #a7f3d0;
+      font-weight: 600;
+    }
+
+    .hero-sub-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .hero-sub-note {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* 關鍵結果網格 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .kpi-box--highlight {
+      background: var(--brand-jade-soft);
+      border-color: #bfe4dc;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--brand-navy);
+      border: 1px solid var(--border-light);
+    }
+
+    .kpi-value {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 6px;
+      line-height: 1.25;
+    }
+
+    .kpi-value--interest {
+      color: var(--brand-amber);
+    }
+
+    .kpi-value--stamp {
+      color: var(--brand-jade);
+    }
+
+    .kpi-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* 圖表區塊 */
+    .chart-panel {
+      border-top: 1px solid var(--border-light);
+      padding-top: 20px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .chart-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .donut-layout {
+      display: grid;
+      grid-template-columns: 184px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      margin: 0 auto;
+    }
+
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      overflow: visible;
+    }
+
+    .donut-segment {
+      fill: none;
+      stroke-width: 24;
+      transition: stroke-dasharray 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  stroke-dashoffset 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  stroke-width 0.18s ease;
+      cursor: pointer;
+    }
+
+    .donut-segment:hover {
+      stroke-width: 28;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      padding: 18px;
+    }
+
+    .donut-center-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .donut-center-value {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .legend-row:hover {
+      border-color: var(--border-strong);
+      background: #ffffff;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .legend-pct {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-left: 4px;
+      font-weight: 500;
+    }
+
+    .legend-amt {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    /* 本息攤還比例橫條圖 */
+    .amort-block {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .stacked-bar {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0 8px;
+    }
+
+    .stacked-bar-seg {
+      height: 100%;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stacked-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .stacked-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .milestone-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .milestone-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .milestone-mini-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 6px;
+    }
+
+    .milestone-nums {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* 底部 SEO 說明與 FAQ 區塊 */
+    .seo-section {
+      padding: 12px 0 56px;
+    }
+
+    .seo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 34px 36px;
+    }
+
+    .seo-card h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.28rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      color: var(--brand-navy);
+      letter-spacing: -0.015em;
+    }
+
+    .seo-intro {
+      margin: 0 0 26px;
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .seo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+
+    .seo-grid > * {
+      min-width: 0;
+    }
+
+    .seo-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seo-card h3::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--brand-jade);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .formula-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 12px 0 14px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brand-navy);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .seo-text {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      line-height: 1.78;
+    }
+
+    .seo-list {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .seo-list li {
+      margin-bottom: 6px;
+    }
+
+    /* 稅階表 */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .rate-table th,
+    .rate-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .rate-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+
+    .rate-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rate-table tbody tr.is-current-tier {
+      background: var(--brand-jade-soft);
+      font-weight: 600;
+    }
+
+    .rate-table tbody tr.is-current-tier td {
+      color: var(--brand-navy);
+    }
+
+    /* 原生 FAQ 手風琴 */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .faq-item[open] {
+      background: #ffffff;
+      border-color: var(--border-strong);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--brand-jade);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item summary:focus-visible {
+      outline: none;
+      box-shadow: inset var(--shadow-focus);
+    }
+
+    .faq-body {
+      padding: 0 18px 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    /* 頁尾 */
+    .site-footer {
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+      padding: 24px 0 32px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      line-height: 1.65;
+    }
+
+    /* 響應式斷點 */
+    @media (max-width: 960px) {
+      .calculator-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .seo-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .header-inner {
+        padding: 20px 0 22px;
+      }
+
+      .card {
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+
+      .seo-card {
+        padding: 24px 18px;
+        border-radius: 16px;
+      }
+
+      .ad-placeholder--leaderboard {
+        min-height: 100px;
+      }
+
+      .hero-metric {
+        padding: 18px;
+      }
+
+      .hero-metric-side {
+        width: 100%;
+        text-align: left;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        padding-left: 0;
+        padding-top: 12px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .donut-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .milestone-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .control-top {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽頁首 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-title-wrap">
+        <span class="header-kicker">2026 香港最新稅階同步・純前端零追蹤計算工具</span>
+        <h1>香港買樓按揭供款及印花稅即時計算機</h1>
+        <p class="header-sub">即時試算每月供款、全期總利息、首期現金預算及最新從價印花稅（含 400 萬以下 $100 稅階與逾 1 億元 6.5% 稅率）。</p>
+      </div>
+      <nav class="header-nav" aria-label="頁面快速跳轉">
+        <a href="#calculator">即時計算機</a>
+        <a href="#stamp-table">2026 印花稅表</a>
+        <a href="#faq">常見問題與公式</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 頂部橫幅廣告位（Google AdSense 標準 Leaderboard 728x90 / Mobile 320x100） -->
+  <div class="container ad-banner-top">
+    <div class="ad-slot-wrapper" aria-label="頂部廣告預留區">
+      <!-- 日後部署 Google AdSense 時，請將此佔位容器內容替換為 <ins class="adsbygoogle" ...></ins> -->
+      <aside class="ad-placeholder ad-placeholder--leaderboard" role="complementary" aria-label="Google AdSense 頂部橫幅廣告位">
+        <span class="ad-tag">AdSense Slot 01</span>
+        <span class="ad-label">Google AdSense 頂部橫幅廣告位</span>
+        <span class="ad-size-hint">桌面版標準 728 × 90 Leaderboard ／ 手機版自適應 320 × 100</span>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 主體：即時計算機 -->
+  <main id="calculator" class="container main-section">
+    <div class="calculator-grid">
+
+      <!-- 左側：參數輸入面板 -->
+      <section class="card" aria-labelledby="input-panel-title">
+        <div class="card-header">
+          <h2 id="input-panel-title" class="card-title">按揭及樓價參數設定</h2>
+          <button type="button" id="resetBtn" class="reset-btn">重設預設值</button>
+        </div>
+
+        <!-- 物業類型切換：住宅(第2標準) vs 非住宅(第3標準) -->
+        <div class="segmented-control" role="group" aria-label="物業印花稅類型">
+          <button type="button" class="segmented-btn" id="typeResidential" data-prop-type="residential" aria-pressed="true">住宅物業（第2標準）</button>
+          <button type="button" class="segmented-btn" id="typeNonResidential" data-prop-type="non_residential" aria-pressed="false">非住宅／工商舖（第3標準）</button>
+        </div>
+
+        <!-- 1. 物業樓價 -->
+        <div class="control-group">
+          <div class="control-top">
+            <label for="priceInput" class="control-label">
+              物業樓價
+              <span class="control-hint">可拖動滑桿或直接輸入金額（最高支援 1.5 億）</span>
+            </label>
+            <div class="number-input-wrap">
+              <span class="input-affix input-affix--prefix">HK$</span>
+              <input id="priceInput" class="number-input" type="number" inputmode="numeric" min="50" max="15000" step="10" value="600" aria-label="物業樓價（萬元）" />
+              <span class="input-affix input-affix--suffix">萬</span>
+            </div>
+          </div>
+          <input id="priceRange" class="range-slider" type="range" min="100" max="3000" step="10" value="600" aria-label="物業樓價滑桿" />
+          <div class="range-scale tabular">
+            <span>$100萬</span>
+            <span>$400萬 ($100稅)</span>
+            <span>$1,500萬</span>
+            <span>$3,000萬+</span>
+          </div>
+          <div class="preset-row" aria-label="常用樓價快捷鍵">
+            <button type="button" class="preset-chip" data-price="380">380萬</button>
+            <button type="button" class="preset-chip" data-price="400">400萬</button>
+            <button type="button" class="preset-chip is-active" data-price="600">600萬</button>
+            <button type="button" class="preset-chip" data-price="850">850萬</button>
+            <button type="button" class="preset-chip" data-price="1200">1,200萬</button>
+            <button type="button" class="preset-chip" data-price="2000">2,000萬</button>
+          </div>
+        </div>
+
+        <!-- 2. 首期成數 -->
+        <div class="control-group">
+          <div class="control-top">
+            <label for="downPctInput" class="control-label">
+              首期成數
+              <span class="control-hint" id="ltvHint">對應按揭成數：70%（七成按揭）</span>
+            </label>
+            <div class="number-input-wrap">
+              <input id="downPctInput" class="number-input number-input--short" type="number" inputmode="decimal" min="10" max="90" step="1" value="30" aria-label="首期成數百分比" />
+              <span class="input-affix input-affix--suffix">%</span>
+            </div>
+          </div>
+          <input id="downPctRange" class="range-slider" type="range" min="10" max="90" step="5" value="30" aria-label="首期成數滑桿" />
+          <div class="range-scale tabular">
+            <span>10%（九成按）</span>
+            <span>30%（七成按）</span>
+            <span>50%</span>
+            <span>90%</span>
+          </div>
+          <div class="preset-row" aria-label="常用首期成數快捷鍵">
+            <button type="button" class="preset-chip" data-down="10">10% 首期</button>
+            <button type="button" class="preset-chip" data-down="20">20% 首期</button>
+            <button type="button" class="preset-chip is-active" data-down="30">30% 首期</button>
+            <button type="button" class="preset-chip" data-down="40">40% 首期</button>
+            <button type="button" class="preset-chip" data-down="50">50% 首期</button>
+          </div>
+          <div id="mipNotice" class="inline-notice" role="status">
+            <strong>高成數按揭提示：</strong>當首期低於 30%（按揭成數超過 70%），香港買家一般須透過按揭保險計劃（MIP）承造按揭，實際上會涉及額外按揭保費（可選擇一次付清或加借入貸款額）。
+          </div>
+        </div>
+
+        <!-- 3. 按揭年利率 -->
+        <div class="control-group">
+          <div class="control-top">
+            <label for="rateInput" class="control-label">
+              按揭年利率
+              <span class="control-hint">參考現行香港銀行 H 按封頂息／P 按實際利率</span>
+            </label>
+            <div class="number-input-wrap">
+              <input id="rateInput" class="number-input number-input--short" type="number" inputmode="decimal" min="0.5" max="10" step="0.025" value="3.50" aria-label="按揭年利率百分比" />
+              <span class="input-affix input-affix--suffix">%</span>
+            </div>
+          </div>
+          <input id="rateRange" class="range-slider" type="range" min="1.00" max="7.00" step="0.025" value="3.50" aria-label="按揭年利率滑桿" />
+          <div class="range-scale tabular">
+            <span>1.00%</span>
+            <span>3.50%</span>
+            <span>5.00%</span>
+            <span>7.00%</span>
+          </div>
+          <div class="preset-row" aria-label="常用按揭利率快捷鍵">
+            <button type="button" class="preset-chip" data-rate="3.25">3.25%</button>
+            <button type="button" class="preset-chip is-active" data-rate="3.50">3.50%</button>
+            <button type="button" class="preset-chip" data-rate="3.875">3.875%</button>
+            <button type="button" class="preset-chip" data-rate="4.125">4.125%</button>
+          </div>
+        </div>
+
+        <!-- 4. 還款年期 -->
+        <div class="control-group">
+          <div class="control-top">
+            <label for="yearsInput" class="control-label">
+              還款年期
+              <span class="control-hint" id="monthsHint">共 360 期（香港一般最長 30 年）</span>
+            </label>
+            <div class="number-input-wrap">
+              <input id="yearsInput" class="number-input number-input--short" type="number" inputmode="numeric" min="5" max="30" step="1" value="30" aria-label="還款年期（年）" />
+              <span class="input-affix input-affix--suffix">年</span>
+            </div>
+          </div>
+          <input id="yearsRange" class="range-slider" type="range" min="5" max="30" step="1" value="30" aria-label="還款年期滑桿" />
+          <div class="range-scale tabular">
+            <span>5 年</span>
+            <span>15 年</span>
+            <span>25 年</span>
+            <span>30 年</span>
+          </div>
+          <div class="preset-row" aria-label="常用還款年期快捷鍵">
+            <button type="button" class="preset-chip" data-years="15">15 年</button>
+            <button type="button" class="preset-chip" data-years="20">20 年</button>
+            <button type="button" class="preset-chip" data-years="25">25 年</button>
+            <button type="button" class="preset-chip is-active" data-years="30">30 年</button>
+          </div>
+        </div>
+
+        <!-- 貸款基本摘要條 -->
+        <div class="loan-summary-strip tabular" aria-label="首期與貸款金額摘要">
+          <div>
+            <div class="strip-item-label">首期金額</div>
+            <div class="strip-item-value" id="summaryDownAmount">HK$ 1,800,000</div>
+          </div>
+          <div>
+            <div class="strip-item-label">銀行按揭貸款額</div>
+            <div class="strip-item-value" id="summaryLoanAmount">HK$ 4,200,000</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右側：即時結果、圖表與廣告位 -->
+      <div class="results-column">
+        <section class="card" aria-labelledby="result-panel-title" aria-live="polite">
+          <div class="card-header">
+            <h2 id="result-panel-title" class="card-title">即時供款與稅項試算結果</h2>
+            <span id="effectiveTaxTag" class="kpi-badge tabular">印花稅有效稅率 2.25%</span>
+          </div>
+
+          <!-- 核心焦點：每月供款 -->
+          <div class="hero-metric tabular">
+            <div>
+              <div class="hero-metric-label">每月按揭供款（等額本息）</div>
+              <output id="monthlyPayment" class="hero-metric-value">HK$ 18,860</output>
+            </div>
+            <div class="hero-metric-side">
+              <div class="hero-sub-label">建議最低月入（DSR 50%）</div>
+              <div id="minIncome" class="hero-sub-value">HK$ 37,720</div>
+              <div class="hero-sub-note">以供款佔入息上限五成推算</div>
+            </div>
+          </div>
+
+          <!-- 四項重點指標 -->
+          <div class="kpi-grid tabular">
+            <div class="kpi-box">
+              <div class="kpi-label">
+                <span>全期總利息支出</span>
+                <span id="interestRatioBadge" class="kpi-badge">佔總還款 38.1%</span>
+              </div>
+              <output id="totalInterest" class="kpi-value kpi-value--interest">HK$ 2,589,556</output>
+              <div id="totalRepaymentDesc" class="kpi-desc">全期本息合共 HK$ 6,789,556</div>
+            </div>
+
+            <div class="kpi-box kpi-box--highlight">
+              <div class="kpi-label">
+                <span>最新從價印花稅 (AVD)</span>
+                <span id="stampScaleBadge" class="kpi-badge">第2標準</span>
+              </div>
+              <output id="stampDuty" class="kpi-value kpi-value--stamp">HK$ 135,000</output>
+              <div id="stampRuleDesc" class="kpi-desc">適用稅階：樓價 2.25%</div>
+            </div>
+
+            <div class="kpi-box">
+              <div class="kpi-label">
+                <span>上車即時現金預算</span>
+              </div>
+              <output id="upfrontCash" class="kpi-value">HK$ 1,935,000</output>
+              <div class="kpi-desc">首期 + 印花稅（未計律師費及佣金）</div>
+            </div>
+
+            <div class="kpi-box">
+              <div class="kpi-label">
+                <span>全期置業總成本</span>
+              </div>
+              <output id="grandTotalCost" class="kpi-value">HK$ 8,724,556</output>
+              <div class="kpi-desc">樓價 + 全期利息 + 印花稅</div>
+            </div>
+          </div>
+
+          <!-- 視覺化圖表 1：置業成本收支比例圓環圖 -->
+          <div class="chart-panel">
+            <div class="chart-header">
+              <h3 class="chart-title">置業總成本結構分佈</h3>
+              <span class="chart-subtitle">首期・按揭本金・總利息・印花稅</span>
+            </div>
+
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <svg class="donut-svg" viewBox="0 0 180 180" role="img" aria-label="置業總成本比例圓環圖">
+                  <circle cx="90" cy="90" r="72" fill="none" stroke="#eef2f6" stroke-width="24"></circle>
+                  <circle id="segDown" class="donut-segment" cx="90" cy="90" r="72" stroke="var(--chart-down)"></circle>
+                  <circle id="segPrincipal" class="donut-segment" cx="90" cy="90" r="72" stroke="var(--chart-principal)"></circle>
+                  <circle id="segInterest" class="donut-segment" cx="90" cy="90" r="72" stroke="var(--chart-interest)"></circle>
+                  <circle id="segStamp" class="donut-segment" cx="90" cy="90" r="72" stroke="var(--chart-stamp)"></circle>
+                </svg>
+                <div class="donut-center tabular">
+                  <span class="donut-center-label">總置業支出</span>
+                  <span id="donutCenterTotal" class="donut-center-value">$872.5萬</span>
+                </div>
+              </div>
+
+              <div class="legend-list tabular">
+                <div class="legend-row">
+                  <span class="legend-dot" style="background: var(--chart-down);"></span>
+                  <div>
+                    <span class="legend-name">首期金額</span>
+                    <span id="pctDown" class="legend-pct">20.6%</span>
+                  </div>
+                  <div id="valDown" class="legend-amt">$1,800,000</div>
+                </div>
+
+                <div class="legend-row">
+                  <span class="legend-dot" style="background: var(--chart-principal);"></span>
+                  <div>
+                    <span class="legend-name">按揭貸款本金</span>
+                    <span id="pctPrincipal" class="legend-pct">48.1%</span>
+                  </div>
+                  <div id="valPrincipal" class="legend-amt">$4,200,000</div>
+                </div>
+
+                <div class="legend-row">
+                  <span class="legend-dot" style="background: var(--chart-interest);"></span>
+                  <div>
+                    <span class="legend-name">全期總利息</span>
+                    <span id="pctInterest" class="legend-pct">29.7%</span>
+                  </div>
+                  <div id="valInterest" class="legend-amt">$2,589,556</div>
+                </div>
+
+                <div class="legend-row">
+                  <span class="legend-dot" style="background: var(--chart-stamp);"></span>
+                  <div>
+                    <span class="legend-name">從價印花稅</span>
+                    <span id="pctStamp" class="legend-pct">1.5%</span>
+                  </div>
+                  <div id="valStamp" class="legend-amt">$135,000</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 視覺化圖表 2：本金與利息佔比及不同供款年期本息結構 -->
+            <div class="amort-block tabular">
+              <div class="chart-header" style="margin-bottom: 6px;">
+                <h3 class="chart-title">還款本息比例及階段變化</h3>
+                <span class="chart-subtitle">前段息重、後段本重</span>
+              </div>
+              <div class="stacked-bar" role="img" aria-label="貸款本金與總利息佔比長條圖">
+                <div id="barPrincipal" class="stacked-bar-seg" style="background: var(--chart-principal); width: 62%;"></div>
+                <div id="barInterest" class="stacked-bar-seg" style="background: var(--chart-interest); width: 38%;"></div>
+              </div>
+              <div class="stacked-meta">
+                <span class="stacked-meta-item"><span class="legend-dot" style="background: var(--chart-principal);"></span>貸款本金 <strong id="barPrincipalPct">61.9%</strong></span>
+                <span class="stacked-meta-item"><span class="legend-dot" style="background: var(--chart-interest);"></span>總利息支出 <strong id="barInterestPct">38.1%</strong></span>
+              </div>
+
+              <div class="milestone-grid" id="milestoneGrid" aria-label="首年、中期與最後一年供款本息結構">
+                <!-- 由原生 JS 動態更新 -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 結果欄下方廣告位（Google AdSense 標準 336x280 / Responsive） -->
+        <div class="ad-slot-wrapper" aria-label="結果欄下方廣告預留區">
+          <!-- 日後部署 Google AdSense 時，請將此佔位容器內容替換為 <ins class="adsbygoogle" ...></ins> -->
+          <aside class="ad-placeholder ad-placeholder--rectangle" role="complementary" aria-label="Google AdSense 結果欄下方廣告位">
+            <span class="ad-tag">AdSense Slot 02</span>
+            <span class="ad-label">Google AdSense 結果欄下方廣告位</span>
+            <span class="ad-size-hint">標準大矩形 336 × 280 ／ 中矩形 300 × 250 ／ 自適應展示廣告</span>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部 SEO 結構化內容：常見問題與計算公式說明（約 900+ 字） -->
+  <section id="faq" class="container seo-section" aria-labelledby="seo-heading">
+    <article class="seo-card">
+      <h2 id="seo-heading">常見問題與計算公式說明：2026 香港買樓按揭與印花稅全攻略</h2>
+      <p class="seo-intro">
+        在香港置業上車或換樓前，準買家除了衡量心儀單位的樓價與首期資金外，更必須預早計算長達二、三十年的按揭供款負擔、總利息支出以及必繳的政府從價印花稅（Ad Valorem Stamp Duty, AVD）。本工具採用純瀏覽器即時運算，嚴格依照香港金融管理局（HKMA）按揭慣例及香港稅務局於 2026 年 2 月 26 日生效之最新印花稅條例設計，協助你在睇樓與簽署臨時買賣合約前掌握最準確的置業財務預算。
+      </p>
+
+      <div class="seo-grid">
+        <!-- 左：公式說明 -->
+        <div>
+          <h3>一、按揭每月供款及總利息計算公式</h3>
+          <p class="seo-text">
+            香港各大銀行承造的樓宇按揭（不論是與銀行同業拆息掛鈎的 H 按，或是以最優惠利率計算的 P 按），均普遍採用「<strong>等額本息還款法</strong>」。在此機制下，只要按揭利率不變，業主每個月償還的總金額完全相同，但初期供款中利息所佔比例較高，隨著貸款本金逐月遞減，後期每月償還的本金比例會逐步上升。
+          </p>
+          <div class="formula-box" aria-label="每月按揭供款計算公式">
+            M = P × [ r × (1 + r)ⁿ ] ÷ [ (1 + r)ⁿ − 1 ]
+          </div>
+          <ul class="seo-list">
+            <li><strong>M（每月供款額）：</strong>每月需償還銀行的本金與利息總和（港元）。</li>
+            <li><strong>P（按揭貸款本金）：</strong>物業成交樓價 ×（100% − 首期成數）。</li>
+            <li><strong>r（按月利率）：</strong>實際按揭年利率 ÷ 12（例如年利率 3.50%，月利率即為 0.2917%）。</li>
+            <li><strong>n（總還款期數）：</strong>還款年期 × 12 個月（例如 30 年按揭共有 360 期）。</li>
+            <li><strong>全期總利息支出：</strong>計算方式為 <code>(M × n) − P</code>，年期愈長或利率愈高，累積利息成本愈顯著。</li>
+          </ul>
+          <p class="seo-text">
+            舉例而言，購買一個樓價 600 萬元的住宅單位並支付三成首期（180 萬元），貸款額為 420 萬元，若以年利率 3.50% 分 30 年（360 期）攤還，每月供款約為 HK$18,860，全期總利息約 HK$258.96 萬；若將還款年期縮短至 20 年，雖然每月供款增至約 HK$24,358，但全期總利息將大幅減少至約 HK$164.6 萬，足足節省超過 94 萬元利息開支。
+          </p>
+        </div>
+
+        <!-- 右：2026 最新印花稅稅階表 -->
+        <div id="stamp-table">
+          <h3>二、2026 香港最新從價印花稅（AVD）稅階表</h3>
+          <p class="seo-text">
+            香港自 2024 年 2 月 28 日全面「撤辣」後，額外印花稅（SSD）、買家印花稅（BSD）及新住宅印花稅均已取消，不論是否香港永久性居民或首次置業，購買住宅一律按第 2 標準稅率繳稅。政府其後於 2025 年將 $100 印花稅門檻由 300 萬元放寬至 <strong>400 萬元</strong>，並由 2026 年 2 月 26 日起將逾 1 億元住宅物業的最高稅率由 4.25% 上調至 <strong>6.5%</strong>（工商舖等非住宅物業則劃分至第 3 標準，最高維持 4.25%）。
+          </p>
+          <div class="table-wrap">
+            <table class="rate-table tabular" aria-label="2026香港住宅物業從價印花稅第2標準稅率表">
+              <thead>
+                <tr>
+                  <th>物業售價或價值（以較高者為準）</th>
+                  <th>住宅稅率（第2標準）</th>
+                </tr>
+              </thead>
+              <tbody id="stampTableBody">
+                <tr data-tier="0"><td>$4,000,000 或以下</td><td>定額 $100</td></tr>
+                <tr data-tier="1"><td>$4,000,001 – $4,323,780</td><td>$100 + 超逾 $400萬之 20%</td></tr>
+                <tr data-tier="2"><td>$4,323,781 – $4,500,000</td><td>1.50%</td></tr>
+                <tr data-tier="3"><td>$4,500,001 – $4,935,480</td><td>$67,500 + 超逾 $450萬之 10%</td></tr>
+                <tr data-tier="4"><td>$4,935,481 – $6,000,000</td><td>2.25%</td></tr>
+                <tr data-tier="5"><td>$6,000,001 – $6,642,860</td><td>$135,000 + 超逾 $600萬之 10%</td></tr>
+                <tr data-tier="6"><td>$6,642,861 – $9,000,000</td><td>3.00%</td></tr>
+                <tr data-tier="7"><td>$9,000,001 – $10,080,000</td><td>$270,000 + 超逾 $900萬之 10%</td></tr>
+                <tr data-tier="8"><td>$10,080,001 – $20,000,000</td><td>3.75%</td></tr>
+                <tr data-tier="9"><td>$20,000,001 – $21,739,120</td><td>$750,000 + 超逾 $2,000萬之 10%</td></tr>
+                <tr data-tier="10"><td>$21,739,121 – $100,000,000</td><td>4.25%</td></tr>
+                <tr data-tier="11"><td>$100,000,001 – $109,574,470</td><td>$425萬 + 超逾 $1億之 30%</td></tr>
+                <tr data-tier="12"><td>超過 $109,574,470</td><td>6.50%（非住宅維持 4.25%）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 常見問題 FAQ -->
+      <h3>三、香港置業按揭與印花稅常見問題（FAQ）</h3>
+      <div class="faq-list">
+        <details class="faq-item" name="hk-mortgage-faq" open>
+          <summary>1. 什麼是「供款與入息比率（DSR）」？買樓還需要過壓力測試嗎？</summary>
+          <div class="faq-body">
+            供款與入息比率（Debt Servicing Ratio, DSR）是指借款人每月總債務供款佔每月總入息的百分比。金管局已於 2024 年 2 月暫停實施額外加息 2% 的按揭壓力測試要求，現時一般住宅按揭申請主要以 DSR 上限 50% 作為核心審批標準。因此本計算機在結果欄即時以「每月供款 × 2」推算建議最低家庭月入，方便你快速評估銀行批核門檻。
+          </div>
+        </details>
+
+        <details class="faq-item" name="hk-mortgage-faq">
+          <summary>2. 如果我選擇「一成首期」（九成按揭），實際支出與計算結果有何差異？</summary>
+          <div class="faq-body">
+            在香港購買 1,000 萬元以下合資格自用住宅物業，固定收入首置買家可透過按揭保險計劃（MIP）申請高達九成按揭，1,000 萬至 1,500 萬元物業最高亦可承造八成按揭。須留意高成數按揭會衍生按揭保險費，買家可選擇向銀行加借保費並分期攤還；實際保費會視乎按揭成數、還款年期及是否屬首次置業而獲不同折扣。
+          </div>
+        </details>
+
+        <details class="faq-item" name="hk-mortgage-faq">
+          <summary>3. 印花稅稅階中為何有「邊際寬減」區間（例如 400 萬至 432.378 萬）？</summary>
+          <div class="faq-body">
+            由於從價印花稅屬於全額累進稅率，若樓價剛巧超出某個門檻（例如由 400 萬元升至 401 萬元）便立即按 1.5% 計稅，稅款會由 $100 瞬間跳升至 $60,150，造成嚴重不公。香港法例因此設有「邊際寬減」過渡帶，超額部分僅按指定邊際比率徵收，讓印花稅隨樓價平滑過渡。本工具已內建全部法定過渡區間，且按稅務局規定將不足 $1 之尾數無條件進位至 $1。
+          </div>
+        </details>
+
+        <details class="faq-item" name="hk-mortgage-faq">
+          <summary>4. 除了首期和印花稅，香港買樓上車還需要預留哪些雜費現金？</summary>
+          <div class="faq-body">
+            在計算「上車即時現金預算」時，建議買家額外預留約樓價 1.5% 至 2.5% 作雜費儲備，主要項目包括：二手物業地產代理佣金（一般為樓價 1%，一手新盤多由發展商支付）、買賣及按揭律師費（約 HK$8,000 至 HK$15,000 不等）、火險及家居保險、管理費按金與上期，以及單位裝修及傢俬預算。
+          </div>
+        </details>
+
+        <details class="faq-item" name="hk-mortgage-faq">
+          <summary>5. 本計算機是否會收集或上傳我的財務資料？</summary>
+          <div class="faq-body">
+            完全不會。本網頁屬於純前端單頁應用程式，所有按揭供款、利息攤還及印花稅運算均在你的瀏覽器本機內即時完成，不設任何後端資料庫，亦不會將你輸入的樓價或貸款金額傳送至任何伺服器，確保私隱安全無憂且瀏覽速度極快。
+          </div>
+        </details>
+      </div>
+    </article>
+  </section>
+
+  <!-- 頁尾聲明 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>免責聲明：</strong>本計算機之按揭供款、建議入息及從價印花稅結果僅供置業參考。實際按揭成數、批核利率、現金回贈及應繳稅款概以承造銀行最終批核及香港稅務局正式評稅為準。
+      </div>
+      <div>
+        © 2026 香港買樓按揭及印花稅即時計算機｜靜態網頁零伺服器架構
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // === 預設狀態 ===
+      const DEFAULTS = {
+        propType: 'residential', // 'residential' | 'non_residential'
+        priceWan: 600,           // 單位：萬元 (600 = HK$6,000,000)
+        downPct: 30,             // 首期成數 %
+        rate: 3.50,              // 年利率 %
+        years: 30                // 還款年期
+      };
+
+      const state = { ...DEFAULTS };
+
+      // === DOM 參照 ===
+      const el = {
+        typeResidential: document.getElementById('typeResidential'),
+        typeNonResidential: document.getElementById('typeNonResidential'),
+        resetBtn: document.getElementById('resetBtn'),
+
+        priceInput: document.getElementById('priceInput'),
+        priceRange: document.getElementById('priceRange'),
+        downPctInput: document.getElementById('downPctInput'),
+        downPctRange: document.getElementById('downPctRange'),
+        rateInput: document.getElementById('rateInput'),
+        rateRange: document.getElementById('rateRange'),
+        yearsInput: document.getElementById('yearsInput'),
+        yearsRange: document.getElementById('yearsRange'),
+
+        ltvHint: document.getElementById('ltvHint'),
+        monthsHint: document.getElementById('monthsHint'),
+        mipNotice: document.getElementById('mipNotice'),
+
+        summaryDownAmount: document.getElementById('summaryDownAmount'),
+        summaryLoanAmount: document.getElementById('summaryLoanAmount'),
+
+        effectiveTaxTag: document.getElementById('effectiveTaxTag'),
+        monthlyPayment: document.getElementById('monthlyPayment'),
+        minIncome: document.getElementById('minIncome'),
+        totalInterest: document.getElementById('totalInterest'),
+        interestRatioBadge: document.getElementById('interestRatioBadge'),
+        totalRepaymentDesc: document.getElementById('totalRepaymentDesc'),
+        stampDuty: document.getElementById('stampDuty'),
+        stampScaleBadge: document.getElementById('stampScaleBadge'),
+        stampRuleDesc: document.getElementById('stampRuleDesc'),
+        upfrontCash: document.getElementById('upfrontCash'),
+        grandTotalCost: document.getElementById('grandTotalCost'),
+
+        segDown: document.getElementById('segDown'),
+        segPrincipal: document.getElementById('segPrincipal'),
+        segInterest: document.getElementById('segInterest'),
+        segStamp: document.getElementById('segStamp'),
+        donutCenterTotal: document.getElementById('donutCenterTotal'),
+
+        pctDown: document.getElementById('pctDown'),
+        pctPrincipal: document.getElementById('pctPrincipal'),
+        pctInterest: document.getElementById('pctInterest'),
+        pctStamp: document.getElementById('pctStamp'),
+        valDown: document.getElementById('valDown'),
+        valPrincipal: document.getElementById('valPrincipal'),
+        valInterest: document.getElementById('valInterest'),
+        valStamp: document.getElementById('valStamp'),
+
+        barPrincipal: document.getElementById('barPrincipal'),
+        barInterest: document.getElementById('barInterest'),
+        barPrincipalPct: document.getElementById('barPrincipalPct'),
+        barInterestPct: document.getElementById('barInterestPct'),
+        milestoneGrid: document.getElementById('milestoneGrid'),
+        stampTableBody: document.getElementById('stampTableBody')
+      };
+
+      // === 格式化輔助函數 ===
+      const fmtInt = new Intl.NumberFormat('en-HK', { maximumFractionDigits: 0 });
+
+      function formatHKD(amount) {
+        return 'HK$ ' + fmtInt.format(Math.round(amount));
+      }
+
+      function formatShortHKD(amount) {
+        return '$' + fmtInt.format(Math.round(amount));
+      }
+
+      function formatWanCompact(amount) {
+        if (amount >= 100000000) {
+          return '$' + (amount / 100000000).toFixed(2) + '億';
+        }
+        return '$' + (amount / 10000).toFixed(1) + '萬';
+      }
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      // === 2026 香港最新從價印花稅計算 (2026年2月26日生效) ===
+      function calculateStampDuty(price, propType) {
+        if (price <= 0) {
+          return { duty: 0, label: '不適用', tierIndex: 0 };
+        }
+
+        let raw = 0;
+        let label = '';
+        let tierIndex = 0;
+
+        if (price <= 4000000) {
+          raw = 100;
+          label = '400萬或以下定額 $100';
+          tierIndex = 0;
+        } else if (price <= 4323780) {
+          raw = 100 + (price - 4000000) * 0.20;
+          label = '邊際寬減：$100 + 超額 20%';
+          tierIndex = 1;
+        } else if (price <= 4500000) {
+          raw = price * 0.015;
+          label = '適用稅階：樓價 1.50%';
+          tierIndex = 2;
+        } else if (price <= 4935480) {
+          raw = 67500 + (price - 4500000) * 0.10;
+          label = '邊際寬減：$67,500 + 超額 10%';
+          tierIndex = 3;
+        } else if (price <= 6000000) {
+          raw = price * 0.0225;
+          label = '適用稅階：樓價 2.25%';
+          tierIndex = 4;
+        } else if (price <= 6642860) {
+          raw = 135000 + (price - 6000000) * 0.10;
+          label = '邊際寬減：$135,000 + 超額 10%';
+          tierIndex = 5;
+        } else if (price <= 9000000) {
+          raw = price * 0.03;
+          label = '適用稅階：樓價 3.00%';
+          tierIndex = 6;
+        } else if (price <= 10080000) {
+          raw = 270000 + (price - 9000000) * 0.10;
+          label = '邊際寬減：$270,000 + 超額 10%';
+          tierIndex = 7;
+        } else if (price <= 20000000) {
+          raw = price * 0.0375;
+          label = '適用稅階：樓價 3.75%';
+          tierIndex = 8;
+        } else if (price <= 21739120) {
+          raw = 750000 + (price - 20000000) * 0.10;
+          label = '邊際寬減：$750,000 + 超額 10%';
+          tierIndex = 9;
+        } else if (propType === 'non_residential' || price <= 100000000) {
+          raw = price * 0.0425;
+          label = propType === 'non_residential'
+            ? '非住宅第3標準：樓價 4.25%'
+            : '適用稅階：樓價 4.25%';
+          tierIndex = 10;
+        } else if (price <= 109574470) {
+          raw = 4250000 + (price - 100000000) * 0.30;
+          label = '豪宅邊際寬減：$425萬 + 超額 30%';
+          tierIndex = 11;
+        } else {
+          raw = price * 0.065;
+          label = '2026新稅階：逾1億元住宅 6.50%';
+          tierIndex = 12;
+        }
+
+        // 根據《印花稅條例》，不足 $1 之數須當作 $1 計算
+        return {
+          duty: Math.ceil(raw),
+          label,
+          tierIndex
+        };
+      }
+
+      // === 等額本息與年度本息結構計算 ===
+      function calculateMortgage(loanAmount, annualRatePct, years) {
+        const months = years * 12;
+        const monthlyRate = (annualRatePct / 100) / 12;
+
+        if (loanAmount <= 0 || months <= 0) {
+          return { monthly: 0, totalRepayment: 0, totalInterest: 0, yearly: [] };
+        }
+
+        let monthly = 0;
+        if (monthlyRate === 0) {
+          monthly = loanAmount / months;
+        } else {
+          const factor = Math.pow(1 + monthlyRate, months);
+          monthly = loanAmount * (monthlyRate * factor) / (factor - 1);
+        }
+
+        const totalRepayment = monthly * months;
+        const totalInterest = Math.max(0, totalRepayment - loanAmount);
+
+        // 逐年計算本金與利息佔比
+        const yearly = [];
+        let balance = loanAmount;
+        for (let y = 1; y <= years; y++) {
+          let yearPrincipal = 0;
+          let yearInterest = 0;
+          for (let m = 0; m < 12; m++) {
+            const interestPart = balance * monthlyRate;
+            let principalPart = monthly - interestPart;
+            if (principalPart > balance) principalPart = balance;
+            balance = Math.max(0, balance - principalPart);
+            yearInterest += interestPart;
+            yearPrincipal += principalPart;
+          }
+          yearly.push({
+            year: y,
+            principal: yearPrincipal,
+            interest: yearInterest,
+            remaining: balance
+          });
+        }
+
+        return { monthly, totalRepayment, totalInterest, yearly };
+      }
+
+      // === 更新滑桿背景進度色 ===
+      function updateSliderFill(slider) {
+        const min = parseFloat(slider.min);
+        const max = parseFloat(slider.max);
+        const val = clamp(parseFloat(slider.value), min, max);
+        const pct = ((val - min) / (max - min)) * 100;
+        slider.style.setProperty('--fill', pct.toFixed(2) + '%');
+      }
+
+      // === 更新快捷按鈕 Active 狀態 ===
+      function syncPresetChips() {
+        document.querySelectorAll('[data-price]').forEach((btn) => {
+          btn.classList.toggle('is-active', Number(btn.dataset.price) === state.priceWan);
+        });
+        document.querySelectorAll('[data-down]').forEach((btn) => {
+          btn.classList.toggle('is-active', Number(btn.dataset.down) === state.downPct);
+        });
+        document.querySelectorAll('[data-rate]').forEach((btn) => {
+          btn.classList.toggle('is-active', Math.abs(Number(btn.dataset.rate) - state.rate) < 0.001);
+        });
+        document.querySelectorAll('[data-years]').forEach((btn) => {
+          btn.classList.toggle('is-active', Number(btn.dataset.years) === state.years);
+        });
+      }
+
+      // === 更新 SVG 圓環圖 ===
+      function updateDonutChart(downAmt, loanAmt, interestAmt, stampAmt) {
+        const total = downAmt + loanAmt + interestAmt + stampAmt;
+        const radius = 72;
+        const circumference = 2 * Math.PI * radius;
+
+        const items = [
+          { el: el.segDown, value: downAmt },
+          { el: el.segPrincipal, value: loanAmt },
+          { el: el.segInterest, value: interestAmt },
+          { el: el.segStamp, value: stampAmt }
+        ];
+
+        let cumulative = 0;
+        items.forEach((item) => {
+          const ratio = total > 0 ? item.value / total : 0;
+          const arcLen = ratio * circumference;
+          // 保留極微間隙提升可讀性（數值極小時不扣減）
+          const visibleLen = arcLen > 2 ? arcLen - 1.2 : arcLen;
+          item.el.setAttribute('stroke-dasharray', `${visibleLen.toFixed(2)} ${circumference.toFixed(2)}`);
+          item.el.setAttribute('stroke-dashoffset', (-cumulative).toFixed(2));
+          cumulative += arcLen;
+        });
+
+        el.donutCenterTotal.textContent = formatWanCompact(total);
+
+        const pct = (v) => (total > 0 ? ((v / total) * 100).toFixed(1) + '%' : '0.0%');
+        el.pctDown.textContent = pct(downAmt);
+        el.pctPrincipal.textContent = pct(loanAmt);
+        el.pctInterest.textContent = pct(interestAmt);
+        el.pctStamp.textContent = pct(stampAmt);
+
+        el.valDown.textContent = formatShortHKD(downAmt);
+        el.valPrincipal.textContent = formatShortHKD(loanAmt);
+        el.valInterest.textContent = formatShortHKD(interestAmt);
+        el.valStamp.textContent = formatShortHKD(stampAmt);
+      }
+
+      // === 更新不同階段（首年 / 中期 / 尾年）本息攤還對比 ===
+      function updateMilestones(yearly) {
+        if (!yearly.length) {
+          el.milestoneGrid.innerHTML = '';
+          return;
+        }
+        const first = yearly[0];
+        const midIndex = Math.floor((yearly.length - 1) / 2);
+        const mid = yearly[midIndex];
+        const last = yearly[yearly.length - 1];
+
+        const picks = [
+          { title: `第 ${first.year} 年（供樓初期）`, data: first },
+          { title: `第 ${mid.year} 年（還款中期）`, data: mid },
+          { title: `第 ${last.year} 年（供款尾聲）`, data: last }
+        ];
+
+        el.milestoneGrid.innerHTML = picks.map((p) => {
+          const sum = p.data.principal + p.data.interest;
+          const pPct = sum > 0 ? (p.data.principal / sum) * 100 : 100;
+          const iPct = 100 - pPct;
+          return `
+            <div class="milestone-card">
+              <div class="milestone-title">${p.title}</div>
+              <div class="milestone-mini-bar" aria-hidden="true">
+                <div style="width:${pPct.toFixed(1)}%; background: var(--chart-principal);"></div>
+                <div style="width:${iPct.toFixed(1)}%; background: var(--chart-interest);"></div>
+              </div>
+              <div class="milestone-nums">
+                本金 <strong>${pPct.toFixed(0)}%</strong> · 利息 <strong>${iPct.toFixed(0)}%</strong><br>
+                年末餘額 ${formatWanCompact(p.data.remaining)}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // === 高亮底部印花稅表對應稅階 ===
+      function highlightStampTier(tierIndex) {
+        const rows = el.stampTableBody.querySelectorAll('tr');
+        rows.forEach((row) => {
+          row.classList.toggle('is-current-tier', Number(row.dataset.tier) === tierIndex);
+        });
+      }
+
+      // === 主渲染與即時計算函數 ===
+      function render() {
+        const price = state.priceWan * 10000;
+        const downAmt = price * (state.downPct / 100);
+        const loanAmt = price - downAmt;
+        const ltvPct = 100 - state.downPct;
+
+        const mortgage = calculateMortgage(loanAmt, state.rate, state.years);
+        const stamp = calculateStampDuty(price, state.propType);
+
+        const upfrontCash = downAmt + stamp.duty;
+        const grandTotal = price + mortgage.totalInterest + stamp.duty;
+        const minMonthlyIncome = mortgage.monthly * 2;
+        const effectiveTaxRate = price > 0 ? (stamp.duty / price) * 100 : 0;
+
+        const totalRepay = mortgage.totalRepayment;
+        const principalShare = totalRepay > 0 ? (loanAmt / totalRepay) * 100 : 100;
+        const interestShare = totalRepay > 0 ? (mortgage.totalInterest / totalRepay) * 100 : 0;
+
+        // 同步控制提示
+        el.ltvHint.textContent = `對應按揭成數：${ltvPct}%（${(ltvPct / 10).toFixed(ltvPct % 10 === 0 ? 0 : 1)}成按揭）`;
+        el.monthsHint.textContent = `共 ${state.years * 12} 期（香港一般最長 30 年）`;
+        el.mipNotice.classList.toggle('is-visible', ltvPct > 70 && state.propType === 'residential');
+
+        // 同步輸入摘要條
+        el.summaryDownAmount.textContent = formatHKD(downAmt);
+        el.summaryLoanAmount.textContent = formatHKD(loanAmt);
+
+        // 同步核心結果卡片
+        el.monthlyPayment.textContent = formatHKD(mortgage.monthly);
+        el.minIncome.textContent = formatHKD(minMonthlyIncome);
+        el.totalInterest.textContent = formatHKD(mortgage.totalInterest);
+        el.interestRatioBadge.textContent = `佔總還款 ${interestShare.toFixed(1)}%`;
+        el.totalRepaymentDesc.textContent = `全期本息合共 ${formatHKD(totalRepay)}`;
+
+        el.stampDuty.textContent = formatHKD(stamp.duty);
+        el.stampScaleBadge.textContent = state.propType === 'residential' ? '第2標準' : '第3標準';
+        el.stampRuleDesc.textContent = stamp.label;
+        el.effectiveTaxTag.textContent = `印花稅有效稅率 ${effectiveTaxRate.toFixed(2)}%`;
+
+        el.upfrontCash.textContent = formatHKD(upfrontCash);
+        el.grandTotalCost.textContent = formatHKD(grandTotal);
+
+        // 圖表更新
+        updateDonutChart(downAmt, loanAmt, mortgage.totalInterest, stamp.duty);
+
+        el.barPrincipal.style.width = principalShare.toFixed(2) + '%';
+        el.barInterest.style.width = interestShare.toFixed(2) + '%';
+        el.barPrincipalPct.textContent = principalShare.toFixed(1) + '%';
+        el.barInterestPct.textContent = interestShare.toFixed(1) + '%';
+
+        updateMilestones(mortgage.yearly);
+        highlightStampTier(stamp.tierIndex);
+
+        // 更新滑桿填充與快捷鍵
+        updateSliderFill(el.priceRange);
+        updateSliderFill(el.downPctRange);
+        updateSliderFill(el.rateRange);
+        updateSliderFill(el.yearsRange);
+        syncPresetChips();
+      }
+
+      // === 綁定事件 ===
+      // 樓價滑桿與數字框
+      el.priceRange.addEventListener('input', () => {
+        state.priceWan = Number(el.priceRange.value);
+        el.priceInput.value = state.priceWan;
+        render();
+      });
+
+      el.priceInput.addEventListener('input', () => {
+        const val = parseFloat(el.priceInput.value);
+        if (!Number.isFinite(val)) return;
+        state.priceWan = clamp(val, 50, 15000);
+        el.priceRange.value = clamp(state.priceWan, 100, 3000);
+        render();
+      });
+
+      el.priceInput.addEventListener('blur', () => {
+        const val = parseFloat(el.priceInput.value);
+        state.priceWan = Number.isFinite(val) ? clamp(val, 50, 15000) : DEFAULTS.priceWan;
+        el.priceInput.value = state.priceWan;
+        el.priceRange.value = clamp(state.priceWan, 100, 3000);
+        render();
+      });
+
+      // 首期成數滑桿與數字框
+      el.downPctRange.addEventListener('input', () => {
+        state.downPct = Number(el.downPctRange.value);
+        el.downPctInput.value = state.downPct;
+        render();
+      });
+
+      el.downPctInput.addEventListener('input', () => {
+        const val = parseFloat(el.downPctInput.value);
+        if (!Number.isFinite(val)) return;
+        state.downPct = clamp(val, 10, 90);
+        el.downPctRange.value = state.downPct;
+        render();
+      });
+
+      el.downPctInput.addEventListener('blur', () => {
+        const val = parseFloat(el.downPctInput.value);
+        state.downPct = Number.isFinite(val) ? clamp(val, 10, 90) : DEFAULTS.downPct;
+        el.downPctInput.value = state.downPct;
+        el.downPctRange.value = state.downPct;
+        render();
+      });
+
+      // 按揭利率滑桿與數字框
+      el.rateRange.addEventListener('input', () => {
+        state.rate = Number(el.rateRange.value);
+        const fixed3 = state.rate.toFixed(3);
+        el.rateInput.value = fixed3.endsWith('0') ? state.rate.toFixed(2) : fixed3;
+        render();
+      });
+
+      el.rateInput.addEventListener('input', () => {
+        const val = parseFloat(el.rateInput.value);
+        if (!Number.isFinite(val)) return;
+        state.rate = clamp(val, 0.5, 10);
+        el.rateRange.value = clamp(state.rate, 1, 7);
+        render();
+      });
+
+      el.rateInput.addEventListener('blur', () => {
+        const val = parseFloat(el.rateInput.value);
+        state.rate = Number.isFinite(val) ? clamp(val, 0.5, 10) : DEFAULTS.rate;
+        el.rateInput.value = Number(state.rate.toFixed(3));
+        el.rateRange.value = clamp(state.rate, 1, 7);
+        render();
+      });
+
+      // 還款年期滑桿與數字框
+      el.yearsRange.addEventListener('input', () => {
+        state.years = Number(el.yearsRange.value);
+        el.yearsInput.value = state.years;
+        render();
+      });
+
+      el.yearsInput.addEventListener('input', () => {
+        const val = parseInt(el.yearsInput.value, 10);
+        if (!Number.isFinite(val)) return;
+        state.years = clamp(val, 5, 30);
+        el.yearsRange.value = state.years;
+        render();
+      });
+
+      el.yearsInput.addEventListener('blur', () => {
+        const val = parseInt(el.yearsInput.value, 10);
+        state.years = Number.isFinite(val) ? clamp(val, 5, 30) : DEFAULTS.years;
+        el.yearsInput.value = state.years;
+        el.yearsRange.value = state.years;
+        render();
+      });
+
+      // 物業類型切換
+      [el.typeResidential, el.typeNonResidential].forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.propType = btn.dataset.propType;
+          el.typeResidential.setAttribute('aria-pressed', String(state.propType === 'residential'));
+          el.typeNonResidential.setAttribute('aria-pressed', String(state.propType === 'non_residential'));
+          render();
+        });
+      });
+
+      // 快捷按鈕點擊
+      document.querySelectorAll('[data-price]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.priceWan = Number(btn.dataset.price);
+          el.priceInput.value = state.priceWan;
+          el.priceRange.value = clamp(state.priceWan, 100, 3000);
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-down]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.downPct = Number(btn.dataset.down);
+          el.downPctInput.value = state.downPct;
+          el.downPctRange.value = state.downPct;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-rate]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.rate = Number(btn.dataset.rate);
+          el.rateInput.value = state.rate;
+          el.rateRange.value = clamp(state.rate, 1, 7);
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-years]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.years = Number(btn.dataset.years);
+          el.yearsInput.value = state.years;
+          el.yearsRange.value = state.years;
+          render();
+        });
+      });
+
+      // 重設按鈕
+      el.resetBtn.addEventListener('click', () => {
+        Object.assign(state, DEFAULTS);
+        el.typeResidential.setAttribute('aria-pressed', 'true');
+        el.typeNonResidential.setAttribute('aria-pressed', 'false');
+        el.priceInput.value = state.priceWan;
+        el.priceRange.value = state.priceWan;
+        el.downPctInput.value = state.downPct;
+        el.downPctRange.value = state.downPct;
+        el.rateInput.value = state.rate.toFixed(2);
+        el.rateRange.value = state.rate;
+        el.yearsInput.value = state.years;
+        el.yearsRange.value = state.years;
+        render();
+      });
+
+      // 初次渲染
+      render();
+    })();
+  </script>
+</body>
+</html>
